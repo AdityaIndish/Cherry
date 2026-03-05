@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Penguin Apology 🐧</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Nunito:wght@400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(180deg, #a8d8f0 0%, #c8eafc 40%, #e0f4e8 70%, #b8e0c8 100%);
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Sky decorations */
+    .clouds {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.75;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .c1 { width: 120px; height: 40px; top: 8%; left: 5%; animation: driftCloud 18s linear infinite; }
+    .c1::before { width: 60px; height: 60px; top: -30px; left: 15px; }
+    .c1::after { width: 45px; height: 45px; top: -20px; left: 50px; }
+    .c2 { width: 90px; height: 30px; top: 15%; left: 60%; animation: driftCloud 24s linear infinite 6s; }
+    .c2::before { width: 45px; height: 45px; top: -22px; left: 10px; }
+    .c2::after { width: 35px; height: 35px; top: -15px; left: 38px; }
+    .c3 { width: 140px; height: 45px; top: 5%; left: 35%; animation: driftCloud 20s linear infinite 3s; }
+    .c3::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+    .c3::after { width: 50px; height: 50px; top: -25px; left: 60px; }
+
+    @keyframes driftCloud {
+      0%   { transform: translateX(0); }
+      50%  { transform: translateX(30px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Ground */
+    .ground {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #7ec89a 0%, #5aaa78 100%);
+      border-radius: 60% 60% 0 0 / 30px 30px 0 0;
+      z-index: 1;
+    }
+    .ground::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: 0; right: 0;
+      height: 40px;
+      background: #9fd6ae;
+      border-radius: 50%;
+    }
+
+    /* Scene container */
+    .scene {
+      position: fixed;
+      bottom: 80px;
+      left: 0; right: 0;
+      height: 250px;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* === BLUE PENGUIN === */
+    .blue-penguin {
+      position: absolute;
+      bottom: 0;
+      left: 5%;
+      width: 90px;
+      cursor: default;
+      animation: walkIn 3s ease-out forwards;
+      transform-origin: bottom center;
+    }
+    @keyframes walkIn {
+      0%   { left: 5%; }
+      100% { left: 28%; }
+    }
+    .blue-penguin.stopped { animation: none; left: 28%; }
+    .blue-penguin.crying  { animation: cry 0.5s ease-in-out infinite alternate; left: 28%; }
+    .blue-penguin.hugging { animation: none; left: 44%; }
+
+    @keyframes cry {
+      0%   { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-5px) rotate(3deg); }
+    }
+    @keyframes waddle {
+      0%,100% { transform: rotate(-5deg); }
+      50%      { transform: rotate(5deg); }
+    }
+
+    .bp-body {
+      width: 70px; height: 85px;
+      background: #3b82f6;
+      border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+      position: relative;
+      margin: 0 auto;
+      animation: waddle 0.4s ease-in-out infinite;
+    }
+    .blue-penguin.stopped .bp-body,
+    .blue-penguin.hugging .bp-body { animation: none; }
+    .blue-penguin.crying .bp-body  { animation: none; }
+
+    .bp-belly {
+      width: 44px; height: 58px;
+      background: #e0f2fe;
+      border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+      position: absolute;
+      bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .bp-head {
+      width: 58px; height: 55px;
+      background: #3b82f6;
+      border-radius: 50%;
+      position: absolute;
+      top: -40px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .bp-face {
+      width: 40px; height: 38px;
+      background: #e0f2fe;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 4px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .bp-eye-l, .bp-eye-r {
+      width: 10px; height: 10px;
+      background: #1e293b;
+      border-radius: 50%;
+      position: absolute;
+      top: 8px;
+    }
+    .bp-eye-l { left: 6px; }
+    .bp-eye-r { right: 6px; }
+    .bp-beak {
+      width: 14px; height: 10px;
+      background: #f59e0b;
+      border-radius: 0 0 8px 8px;
+      position: absolute;
+      bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .bp-wing-l, .bp-wing-r {
+      width: 20px; height: 40px;
+      background: #2563eb;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      position: absolute;
+      top: 15px;
+    }
+    .bp-wing-l { left: -14px; transform: rotate(15deg); }
+    .bp-wing-r { right: -14px; transform: rotate(-15deg); }
+    .bp-feet {
+      display: flex;
+      justify-content: space-around;
+      width: 70px;
+      margin: 0 auto;
+    }
+    .bp-foot {
+      width: 22px; height: 12px;
+      background: #f59e0b;
+      border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    }
+
+    /* Tears for blue penguin */
+    .tear {
+      display: none;
+      width: 7px; height: 12px;
+      background: #93c5fd;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      position: absolute;
+    }
+    .tear-l { top: 20px; left: 5px; }
+    .tear-r { top: 20px; right: 5px; }
+    .blue-penguin.crying .tear {
+      display: block;
+      animation: tearDrop 0.6s ease-in infinite;
+    }
+    @keyframes tearDrop {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+
+    /* === PINK PENGUIN === */
+    .pink-penguin {
+      position: absolute;
+      bottom: 0;
+      right: 8%;
+      width: 90px;
+    }
+
+    .pp-body {
+      width: 70px; height: 85px;
+      background: #ec4899;
+      border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+      position: relative;
+      margin: 0 auto;
+    }
+    .pp-belly {
+      width: 44px; height: 58px;
+      background: #fce7f3;
+      border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+      position: absolute;
+      bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .pp-head {
+      width: 58px; height: 55px;
+      background: #ec4899;
+      border-radius: 50%;
+      position: absolute;
+      top: -40px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .pp-face {
+      width: 40px; height: 38px;
+      background: #fce7f3;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 4px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .pp-eye-l, .pp-eye-r {
+      width: 10px; height: 10px;
+      background: #1e293b;
+      border-radius: 50%;
+      position: absolute;
+      top: 7px;
+    }
+    .pp-eye-l { left: 5px; }
+    .pp-eye-r { right: 5px; }
+    /* angry eyebrows */
+    .pp-brow-l, .pp-brow-r {
+      width: 14px; height: 4px;
+      background: #9d174d;
+      border-radius: 3px;
+      position: absolute;
+      top: 2px;
+    }
+    .pp-brow-l { left: 4px; transform: rotate(15deg); }
+    .pp-brow-r { right: 4px; transform: rotate(-15deg); }
+    .pp-beak {
+      width: 14px; height: 10px;
+      background: #f59e0b;
+      border-radius: 0 0 8px 8px;
+      position: absolute;
+      bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+    }
+    /* angry mouth line */
+    .pp-mouth {
+      width: 16px; height: 4px;
+      background: #9d174d;
+      border-radius: 2px;
+      position: absolute;
+      bottom: 8px; left: 50%;
+      transform: translateX(-50%) rotate(5deg);
+    }
+    .pp-wing-l, .pp-wing-r {
+      width: 20px; height: 40px;
+      background: #db2777;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      position: absolute;
+      top: 15px;
+    }
+    .pp-wing-l { left: -14px; transform: rotate(15deg); }
+    .pp-wing-r { right: -14px; transform: rotate(-15deg); }
+    .pp-feet {
+      display: flex;
+      justify-content: space-around;
+      width: 70px;
+      margin: 0 auto;
+    }
+    .pp-foot {
+      width: 22px; height: 12px;
+      background: #f59e0b;
+      border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    }
+
+    /* Angry sparks */
+    .spark {
+      position: absolute;
+      font-size: 18px;
+      top: -55px;
+      animation: sparkFloat 1s ease-in-out infinite alternate;
+    }
+    .spark:nth-child(1) { left: 0; animation-delay: 0s; }
+    .spark:nth-child(2) { left: 20px; animation-delay: 0.3s; }
+    .spark:nth-child(3) { left: 40px; animation-delay: 0.6s; }
+    @keyframes sparkFloat {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-10px) scale(1.2); opacity: 0.6; }
+    }
+    .pink-penguin.happy .spark { display: none; }
+    .pink-penguin.happy .pp-brow-l { transform: rotate(-10deg); top: 4px; }
+    .pink-penguin.happy .pp-brow-r { transform: rotate(10deg); top: 4px; }
+    .pink-penguin.happy .pp-mouth  { transform: translateX(-50%) rotate(-5deg); background: #be185d; }
+
+    /* Blush cheeks */
+    .pp-blush-l, .pp-blush-r {
+      width: 13px; height: 8px;
+      background: #f9a8d4;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .pp-blush-l { left: 1px; }
+    .pp-blush-r { right: 1px; }
+    .pink-penguin.happy .pp-blush-l,
+    .pink-penguin.happy .pp-blush-r {
+      opacity: 1;
+      animation: blushPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes blushPulse {
+      0%   { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1;   transform: scale(1.15); }
+    }
+
+    /* === SPEECH BUBBLE === */
+    .speech-bubble {
+      display: none;
+      position: absolute;
+      bottom: 130px;
+      left: 25%;
+      background: white;
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e3a5f;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      white-space: nowrap;
+      z-index: 20;
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; left: 24px;
+      border-width: 12px 10px 0;
+      border-style: solid;
+      border-color: white transparent transparent;
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .speech-bubble.visible { display: block; }
+
+    /* === DECISION BOX === */
+    .decision-box {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      border-radius: 28px;
+      padding: 36px 44px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      z-index: 100;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      min-width: 320px;
+    }
+    .decision-box.visible {
+      display: block;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .decision-box h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 26px;
+      color: #1e3a5f;
+      margin-bottom: 8px;
+    }
+    .decision-box p {
+      font-size: 15px;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+    .btn-group { display: flex; gap: 16px; justify-content: center; }
+    .btn {
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover  { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .btn:active { transform: translateY(0); }
+    .btn-yes { background: #34d399; color: white; }
+    .btn-no  { background: #f87171; color: white; }
+
+    /* Hearts for hug */
+    .heart {
+      display: none;
+      position: absolute;
+      font-size: 22px;
+      z-index: 25;
+      animation: floatHeart 1.5s ease-out forwards;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(0) scale(0); opacity: 1; }
+      40%  { transform: translateY(-40px) scale(1.3); opacity: 1; }
+      100% { transform: translateY(-100px) scale(0.8); opacity: 0; }
+    }
+
+    /* Hug wing overlay */
+    .hug-overlay {
+      display: none;
+      position: absolute;
+      bottom: 0; left: 44%;
+      width: 130px; height: 120px;
+      z-index: 15;
+    }
+    .hug-overlay.visible { display: block; }
+
+    /* Overlay backdrop */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+    }
+    .backdrop.visible { display: block; }
+
+    /* Title */
+    .title-text {
+      position: fixed;
+      top: 24px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1e3a5f;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+      z-index: 5;
+      letter-spacing: 1px;
+    }
+
+    /* Status message */
+    .status-msg {
+      position: fixed;
+      bottom: 30px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e3a5f;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.5s;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .status-msg.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="clouds">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+<div class="ground"></div>
+
+<div class="title-text">🐧 I am sorry my Cherry!! 🐧</div>
+
+<!-- Speech bubble -->
+<div class="speech-bubble" id="speechBubble">Pleaseee forgive meee! 🥺</div>
+
+<!-- Scene -->
+<div class="scene" id="scene">
+
+  <!-- Blue penguin -->
+  <div class="blue-penguin" id="bluePenguin">
+    <div class="bp-body">
+      <div class="bp-belly"></div>
+      <div class="bp-head">
+        <div class="bp-face">
+          <div class="bp-eye-l"></div>
+          <div class="bp-eye-r"></div>
+          <div class="tear tear-l"></div>
+          <div class="tear tear-r"></div>
+          <div class="bp-beak"></div>
+        </div>
+      </div>
+      <div class="bp-wing-l"></div>
+      <div class="bp-wing-r"></div>
+    </div>
+    <div class="bp-feet">
+      <div class="bp-foot"></div>
+      <div class="bp-foot"></div>
+    </div>
+  </div>
+
+  <!-- Pink penguin -->
+  <div class="pink-penguin" id="pinkPenguin">
+    <div class="spark">💢</div>
+    <div class="spark">💢</div>
+    <div class="spark">💢</div>
+    <div class="pp-body">
+      <div class="pp-belly"></div>
+      <div class="pp-head">
+        <div class="pp-face">
+          <div class="pp-brow-l"></div>
+          <div class="pp-brow-r"></div>
+          <div class="pp-eye-l"></div>
+          <div class="pp-eye-r"></div>
+          <div class="pp-blush-l"></div>
+          <div class="pp-blush-r"></div>
+          <div class="pp-beak"></div>
+          <div class="pp-mouth"></div>
+        </div>
+      </div>
+      <div class="pp-wing-l"></div>
+      <div class="pp-wing-r"></div>
+    </div>
+    <div class="pp-feet">
+      <div class="pp-foot"></div>
+      <div class="pp-foot"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Hearts (hidden initially) -->
+<div class="heart" id="h1" style="bottom:160px; left:46%;">💙</div>
+<div class="heart" id="h2" style="bottom:170px; left:50%;">🩷</div>
+<div class="heart" id="h3" style="bottom:155px; left:54%;">💜</div>
+<div class="heart" id="h4" style="bottom:165px; left:48%;">💖</div>
+
+<!-- Backdrop -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Decision box -->
+<div class="decision-box" id="decisionBox">
+  <h2>💙 Will you forgive him? 💙</h2>
+  <p>The blue penguin is waiting nervously...</p>
+  <div class="btn-group">
+    <button class="btn btn-yes" onclick="handleYes()">Yes 💕</button>
+    <button class="btn btn-no"  onclick="handleNo()">No 😤</button>
+  </div>
+</div>
+
+<div class="status-msg" id="statusMsg"></div>
+
+<script>
+  const bluePenguin  = document.getElementById('bluePenguin');
+  const speechBubble = document.getElementById('speechBubble');
+  const decisionBox  = document.getElementById('decisionBox');
+  const backdrop     = document.getElementById('backdrop');
+  const statusMsg    = document.getElementById('statusMsg');
+  const pinkPenguin  = document.getElementById('pinkPenguin');
+  let noCount = 0;
+
+  // After walk-in animation completes (~3s), show speech bubble + decision box
+  setTimeout(() => {
+    bluePenguin.classList.add('stopped');
+    speechBubble.classList.add('visible');
+
+    setTimeout(() => {
+      backdrop.classList.add('visible');
+      decisionBox.classList.add('visible');
+    }, 1800);
+  }, 3000);
+
+  function handleYes() {
+    decisionBox.classList.remove('visible');
+    backdrop.classList.remove('visible');
+    speechBubble.classList.remove('visible');
+
+    bluePenguin.classList.remove('stopped', 'crying');
+    bluePenguin.classList.add('hugging');
+    pinkPenguin.classList.add('happy');
+
+    // Show hearts
+    ['h1','h2','h3','h4'].forEach((id, i) => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 1500);
+      }, i * 300);
+    });
+
+    // Repeat hearts a couple times
+    setTimeout(() => {
+      ['h1','h2','h3','h4'].forEach((id, i) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          el.style.display = 'block';
+          setTimeout(() => { el.style.display = 'none'; }, 1500);
+        }, i * 300);
+      });
+    }, 1800);
+
+    showStatus('They made up! 🥰 Best friends again!');
+  }
+
+  function handleNo() {
+    noCount++;
+    decisionBox.classList.remove('visible');
+    backdrop.classList.remove('visible');
+    speechBubble.classList.remove('visible');
+
+    bluePenguin.classList.remove('stopped');
+    bluePenguin.classList.add('crying');
+
+    const cryMsg = noCount === 1
+      ? 'Pleaseee… I\'m so sorryyyy 😭💙'
+      : noCount === 2
+      ? 'I\'ll do anything!! Just forgive meeee 😭🙏'
+      : 'I\'ll never do it again… pleaseee 💔😭';
+
+    setTimeout(() => {
+      speechBubble.textContent = cryMsg;
+      speechBubble.classList.add('visible');
+
+      setTimeout(() => {
+        backdrop.classList.add('visible');
+        decisionBox.querySelector('h2').textContent = noCount >= 2
+          ? '😭 He\'s crying so hard... 😭'
+          : '😢 He\'s still waiting...';
+        decisionBox.querySelector('p').textContent = noCount >= 2
+          ? 'He promises he\'ll be better...'
+          : 'Maybe give him one more chance?';
+        decisionBox.classList.add('visible');
+      }, 1600);
+    }, 400);
+  }
+
+  function showStatus(msg) {
+    statusMsg.textContent = msg;
+    statusMsg.classList.add('visible');
+  }
+</script>
+</body>
+</html>
